@@ -862,7 +862,7 @@ def main() -> None:
     now = datetime.now(timezone)
     state_path = Path(os.environ["STATE_FILE"])
     state = load_state(state_path)
-    force = args.force or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    force = args.force
     if not should_sync(now, state, force):
         return
 

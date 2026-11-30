@@ -37,51 +37,45 @@ scoring data. Daily scores are keyed by the CWL war's local start date. Each
 sync recalculates those dates from the full API results, so updated/corrected
 war data replaces that day's scores before cumulative totals are rebuilt.
 
-## Setup
+## Quick start
 
-1. Create a Clash of Clans API key at
-   [developer.clashofclans.com](https://developer.clashofclans.com/). The API
-   requires the key's allowed IP address to match the machine making requests.
-   For that reason, the included GitHub Actions workflow uses a self-hosted
-   runner with a stable public IP. Register a Linux runner for this repository
-   and ensure that runner's public IP is allowed by the API key.
-2. Create a Discord webhook for the channel where updates should appear.
-3. Add these repository secrets in **Settings → Secrets and variables →
-   Actions**:
-   - `CLASH_API_TOKEN` — the Clash of Clans API key.
-   - `DISCORD_WEBHOOK_URL` — the Discord webhook URL.
-   - `CLAN_TAG` — your clan tag, including the leading `#`.
-4. Add these repository variables in **Settings → Secrets and variables →
-   Actions → Variables**:
-   - `TIMEZONE` — an IANA timezone, such as `Europe/Amsterdam`.
-   - `STATE_FILE` — an absolute path for the progress state on the persistent
-     self-hosted runner, outside the repository checkout.
-5. Enable Actions and run **Sync Clash of Clans CWL → Run workflow** once to
-   verify the configuration. The scheduled job checks hourly and sends at
-   10:00 PM in the configured timezone.
+Requires Python 3.11 or newer. Create a Clash of Clans API key at
+[developer.clashofclans.com](https://developer.clashofclans.com/) and a Discord
+webhook for the channel where updates should appear. The API key's allowed IP
+address must match the machine making requests.
 
-The workflow stores its progress history on the self-hosted runner and does
-not commit clan data to the repository. Keep the runner and `STATE_FILE` path
-stable between runs so daily snapshots remain available. Do not add webhook
-or API credentials to the repository.
+Copy `.env.example` to `.env` and fill in `CLAN_TAG`, `CLASH_API_TOKEN`, and
+`DISCORD_WEBHOOK_URL`. `TIMEZONE` and `STATE_FILE` have usable defaults. The
+script reads `.env` automatically; it is excluded from Git, so keep your
+credentials there and do not commit it.
 
-## Run locally
+### Windows (PowerShell)
 
-Requires Python 3.11 or newer. Copy `.env.example` to `.env` and set your clan
-tag, Clash API token, and Discord webhook URL. The `.env` file is loaded
-automatically and is excluded from Git:
+From the repository folder:
 
-```sh
-cp .env.example .env
-python cwl_sync.py --force
+```powershell
+py -3.11 --version
+Copy-Item .env.example .env
+notepad .env
+py -3.11 -m pip install tzdata
+py -3.11 cwl_sync.py --force
 ```
 
-Set `TIMEZONE` to an IANA timezone and `STATE_FILE` to the state JSON path in
-`.env` as well. A normal run only posts once per local date during the 10 PM
-hour; `--force` bypasses that schedule check. The scheduled workflow runs at
-the start of each UTC hour because GitHub cron uses UTC and does not adjust
-for daylight saving time. The script applies the configured timezone and
-prevents duplicate daily posts.
+Install `tzdata` so Python can use the configured IANA timezone on Windows.
+
+### WSL (Ubuntu)
+
+From the repository folder:
+
+```sh
+python3 --version
+cp .env.example .env
+nano .env
+python3 cwl_sync.py --force
+```
+
+`--force` runs immediately. Without it, the script posts once per local date
+during the 10 PM hour, using `TIMEZONE` from `.env`.
 
 Run the test suite with:
 
