@@ -19,17 +19,18 @@ API_BASE = "https://api.clashofclans.com/v1"
 DISCORD_EMBED_FIELDS_LIMIT = 25
 STATE_RETENTION_DAYS = 90
 TOWN_HALL_BASE_VALUES = {
-    8: 70,
-    9: 73,
-    10: 76,
-    11: 79,
-    12: 82,
-    13: 85,
-    14: 88,
-    15: 91,
-    16: 94,
-    17: 97,
-    18: 100,
+    8: 67,
+    9: 70,
+    10: 73,
+    11: 76,
+    12: 79,
+    13: 82,
+    14: 85,
+    15: 88,
+    16: 91,
+    17: 94,
+    18: 97,
+    19: 100,
 }
 
 

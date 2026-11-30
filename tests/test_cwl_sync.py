@@ -372,9 +372,13 @@ class CwlSyncTests(unittest.TestCase):
         self.assertEqual(payload["allowed_mentions"], {"parse": []})
 
     def test_scoring_formulas_match_the_provided_values(self):
-        self.assertEqual(attack_score(3, 100, 16, 17, 1), 75)
-        self.assertAlmostEqual(defense_score(3, 100, 16, 17, 1), 9.4166666667)
+        self.assertEqual(attack_score(3, 100, 16, 17, 1), 72)
+        self.assertAlmostEqual(defense_score(3, 100, 16, 17, 1), 8.75)
         self.assertEqual(attack_score(0, 0, 8, 8, 30), 0.5)
+
+    def test_scoring_supports_town_hall_19(self):
+        self.assertEqual(attack_score(3, 100, 19, 19, 1), 73)
+        self.assertAlmostEqual(defense_score(3, 100, 19, 19, 1), 7.6666666667)
 
     def test_daily_scoring_averages_and_fills_defenses_and_penalizes_misses(self):
         attacks = [
@@ -399,7 +403,7 @@ class CwlSyncTests(unittest.TestCase):
         )["2026-11-05"]
 
         self.assertAlmostEqual(results["#PLAYER1"]["attack_score"], 59.5)
-        self.assertAlmostEqual(results["#PLAYER1"]["defense_score"], 10.5066666667)
+        self.assertAlmostEqual(results["#PLAYER1"]["defense_score"], 9.84)
         self.assertEqual(results["#PLAYER1"]["defenses"], 2)
         self.assertAlmostEqual(results["#PLAYER2"]["attack_score"], -20)
         self.assertEqual(

@@ -30,8 +30,8 @@ their defense score:
   defense score is the average of their defenses; players not attacked receive
   the average of the defense scores of players who were attacked that day.
 
-Town Hall base values used are TH8–TH18: 70, 73, 76, 79, 82, 85, 88, 91, 94,
-97, and 100. The bot validates the required war results, Town Hall levels,
+Town Hall base values used are TH8–TH19: 67, 70, 73, 76, 79, 82, 85, 88, 91,
+94, 97, and 100. The bot validates the required war results, Town Hall levels,
 positions, and timestamps; it reports an error instead of estimating missing
 scoring data. Daily scores are keyed by the CWL war's local start date. Each
 sync recalculates those dates from the full API results, so updated/corrected
