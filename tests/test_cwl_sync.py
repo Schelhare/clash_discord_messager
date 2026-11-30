@@ -2,7 +2,7 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
@@ -379,6 +379,20 @@ class CwlSyncTests(unittest.TestCase):
     def test_scoring_supports_town_hall_19(self):
         self.assertEqual(attack_score(3, 100, 19, 19, 1), 73)
         self.assertAlmostEqual(defense_score(3, 100, 19, 19, 1), 7.6666666667)
+
+    def test_scoring_uses_system_timezone_when_configured_local(self):
+        war_data = scoring_war()
+        expected_day = (
+            datetime.strptime(war_data["startTime"], "%Y%m%dT%H%M%S.%fZ")
+            .replace(tzinfo=timezone.utc)
+            .astimezone()
+            .date()
+            .isoformat()
+        )
+
+        scores = calculate_daily_scores(CLAN_TAG, [war_data], "LOCAL")
+
+        self.assertIn(expected_day, scores)
 
     def test_daily_scoring_averages_and_fills_defenses_and_penalizes_misses(self):
         attacks = [

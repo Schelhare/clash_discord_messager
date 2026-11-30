@@ -279,6 +279,8 @@ def _war_day(war: dict[str, Any], timezone_name: str) -> str:
             parsed = datetime.strptime(start_time, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
         except ValueError as error:
             raise RuntimeError(f"Clash API returned an invalid war start time: {start_time}") from error
+    if timezone_name == "LOCAL":
+        return parsed.astimezone().date().isoformat()
     return parsed.astimezone(ZoneInfo(timezone_name)).date().isoformat()
 
 
@@ -855,12 +857,14 @@ def main() -> None:
         raise SystemExit(f"Missing required environment variables: {', '.join(missing)}")
 
     timezone_name = os.environ["TIMEZONE"]
-    try:
-        timezone = ZoneInfo(timezone_name)
-    except ZoneInfoNotFoundError as error:
-        raise SystemExit(f"Unknown TIMEZONE: {timezone_name}") from error
-
-    now = datetime.now(timezone)
+    if timezone_name == "LOCAL":
+        now = datetime.now().astimezone()
+    else:
+        try:
+            timezone = ZoneInfo(timezone_name)
+        except ZoneInfoNotFoundError as error:
+            raise SystemExit(f"Unknown TIMEZONE: {timezone_name}") from error
+        now = datetime.now(timezone)
     state_path = Path(os.environ["STATE_FILE"])
     state = load_state(state_path)
     force = args.force

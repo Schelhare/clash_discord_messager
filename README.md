@@ -45,9 +45,10 @@ webhook for the channel where updates should appear. The API key's allowed IP
 address must match the machine making requests.
 
 Copy `.env.example` to `.env` and fill in `CLAN_TAG`, `CLASH_API_TOKEN`, and
-`DISCORD_WEBHOOK_URL`. `TIMEZONE` and `STATE_FILE` have usable defaults. The
-script reads `.env` automatically; it is excluded from Git, so keep your
-credentials there and do not commit it.
+`DISCORD_WEBHOOK_URL`. `TIMEZONE=LOCAL` uses your computer's configured local
+timezone and `STATE_FILE` has a usable default. The script reads `.env`
+automatically; it is excluded from Git, so keep your credentials there and do
+not commit it.
 
 ### Windows (PowerShell)
 
@@ -57,11 +58,11 @@ From the repository folder:
 py -3.11 --version
 Copy-Item .env.example .env
 notepad .env
-py -3.11 -m pip install tzdata
 py -3.11 cwl_sync.py --force
 ```
 
-Install `tzdata` so Python can use the configured IANA timezone on Windows.
+Set the Windows timezone in **Settings → Time & language → Date & time**.
+`TIMEZONE=LOCAL` uses that timezone without installing extra Python packages.
 
 ### WSL (Ubuntu)
 
@@ -75,7 +76,8 @@ python3 cwl_sync.py --force
 ```
 
 `--force` runs immediately. Without it, the script posts once per local date
-during the 10 PM hour, using `TIMEZONE` from `.env`.
+during the 10 PM hour, using `TIMEZONE` from `.env`. You can use an IANA
+timezone name instead of `LOCAL` when timezone data is available.
 
 Run the test suite with:
 
