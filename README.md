@@ -52,28 +52,37 @@ not commit it.
 
 ### Windows (PowerShell)
 
-From the repository folder:
-
 ```powershell
+git clone https://github.com/Schelhare/clash_discord_messager.git
+Set-Location clash_discord_messager
 py -3.11 --version
 Copy-Item .env.example .env
 notepad .env
 py -3.11 cwl_sync.py --force
 ```
 
+Install Git and Python 3.11 or newer first if needed. Create a Clash of Clans
+API key and Discord webhook, then enter their values in `.env`.
+
 Set the Windows timezone in **Settings → Time & language → Date & time**.
 `TIMEZONE=LOCAL` uses that timezone without installing extra Python packages.
 
 ### WSL (Ubuntu)
 
-From the repository folder:
-
 ```sh
+sudo apt update
+sudo apt install -y git python3
+cd ~
+git clone https://github.com/Schelhare/clash_discord_messager.git
+cd clash_discord_messager
 python3 --version
 cp .env.example .env
 nano .env
 python3 cwl_sync.py --force
 ```
+
+Create a Clash of Clans API key and a Discord webhook, then enter their values
+in `.env`. Use Python 3.11 or newer.
 
 `--force` runs immediately. Without it, the script posts once per local date
 during the 10 PM hour, using `TIMEZONE` from `.env`. You can use an IANA
